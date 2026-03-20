@@ -3,10 +3,14 @@
 ## Project Snapshot
 
 - Repository root: `/home/eldadk/projects/sleep-calculator`
-- Current state: the repo currently contains planning docs only; the app scaffold described below has not been generated yet.
+- Current state: the app scaffold is in place and the repository now contains a working Next.js + TypeScript codebase, Prisma schema, import pipeline, charts, and automated tests.
+- Milestone status: Task 1 from `docs/plans/2026-03-19-sleep-distribution-site.md` is complete with full testing.
 - Source of truth today:
   - `docs/plans/2026-03-19-sleep-distribution-site-design.md`
   - `docs/plans/2026-03-19-sleep-distribution-site.md`
+- Runtime and setup docs:
+  - `README.md`
+  - `docs/deployment.md`
 - Intended stack from those docs: Next.js, React, TypeScript, Prisma, SQLite, Zod, Recharts, Vitest, Playwright.
 
 ## Agent Priorities
@@ -19,7 +23,7 @@
 
 ## Repository Rules Audit
 
-- Existing `AGENTS.md`: none was present at repo root when this file was written.
+- Existing `AGENTS.md`: present at repo root.
 - Cursor rules: none found in `.cursor/rules/`.
 - `.cursorrules`: not present.
 - Copilot instructions: `.github/copilot-instructions.md` not present.
@@ -37,46 +41,66 @@
 
 ## Build, Lint, And Test Commands
 
-The repository does not yet contain `package.json`, so the commands below are inferred from the plan and should be used once the scaffold exists.
+The repository is scaffolded and includes `package.json`; commands below reflect the current scripts and preferred Bun workflow.
+
+### Command Timeout Policy
+
+- If any command runs longer than 2 minutes without finishing, abort it.
+- Treat aborted long-running commands as failed verification steps.
+- Report the timeout clearly and include what command timed out.
+
+### Timeout Enforcement
+
+- Use command-level hard timeouts for long-running verification commands, for example:
+  - `timeout 120s bun test`
+  - `timeout 120s bun run build`
+  - `timeout 120s bunx playwright test`
+- Treat exit code `124` from `timeout` as a failed timeout condition.
+- Configure Vitest to prevent per-test hangs:
+  - Set `testTimeout`, `hookTimeout`, and `teardownTimeout` in `vitest.config.ts`.
+- Configure Playwright to prevent e2e hangs:
+  - Set `timeout`, `expect.timeout`, `actionTimeout`, and `navigationTimeout` in `playwright.config.ts`.
+  - Keep `webServer.timeout` set for startup hangs.
+- In CI, also set job/step timeouts as a final safety net.
 
 ### Install And Run
 
-- Install dependencies: `npm install`
-- Start local dev server: `npm run dev`
-- Build production bundle: `npm run build`
-- Start production server after build: `npm run start`
+- Install dependencies: `bun install`
+- Start local dev server: `bun run dev`
+- Build production bundle: `bun run build`
+- Start production server after build: `bun run start`
 
 ### Lint And Typecheck
 
-- Lint all files: `npm run lint`
-- Typecheck only: `npm run typecheck`
-- If the scaffold combines them, use `npm run check` as the all-in-one verification command.
+- Lint all files: `bun run lint`
+- Typecheck only: `bun run typecheck`
+- If the scaffold combines them, use `bun run check` as the all-in-one verification command.
 
 ### Unit And Integration Tests
 
-- Run the full unit/integration suite: `npm test`
-- Run in watch mode if configured: `npm test -- --watch`
-- Run a single Vitest file: `npm test -- tests/domain/analyze-session.test.ts`
-- Run a single named test: `npm test -- tests/domain/analyze-session.test.ts -t "computes stage percentages and total sleep"`
+- Run the full unit/integration suite: `bun test`
+- Run in watch mode if configured: `bun test --watch`
+- Run a single Vitest file: `bun test tests/domain/analyze-session.test.ts`
+- Run a single named test: `bun test tests/domain/analyze-session.test.ts -t "computes stage percentages and total sleep"`
 
 ### End-To-End Tests
 
-- Run all Playwright tests: `npx playwright test`
-- Run one Playwright file: `npx playwright test tests/e2e/manual-entry.spec.ts`
-- Run one Playwright test by title: `npx playwright test tests/e2e/manual-entry.spec.ts --grep "blocks the same manually entered night twice"`
+- Run all Playwright tests: `bunx playwright test`
+- Run one Playwright file: `bunx playwright test tests/e2e/manual-entry.spec.ts`
+- Run one Playwright test by title: `bunx playwright test tests/e2e/manual-entry.spec.ts --grep "blocks the same manually entered night twice"`
 
 ### Prisma And Database
 
-- Generate Prisma client: `npx prisma generate`
-- Create/apply local migration during development: `npx prisma migrate dev`
-- If only schema sync is needed in a throwaway DB: `npx prisma db push`
+- Generate Prisma client: `bunx prisma generate`
+- Create/apply local migration during development: `bunx prisma migrate dev`
+- If only schema sync is needed in a throwaway DB: `bunx prisma db push`
 
 ### Recommended Verification Order
 
-- For small domain changes: run the relevant single test file first, then `npm test`.
-- For UI changes: run the relevant component test file, then `npm test`, then `npm run build`.
-- For import flow changes: run the relevant parser/service tests, then `npm test`, then the targeted Playwright spec.
-- Before handing work off: run `npm test`, `npx playwright test`, and `npm run build`.
+- For small domain changes: run the relevant single test file first, then `bun test`.
+- For UI changes: run the relevant component test file, then `bun test`, then `bun run build`.
+- For import flow changes: run the relevant parser/service tests, then `bun test`, then the targeted Playwright spec.
+- Before handing work off: run `bun test`, `bunx playwright test`, and `bun run build`.
 
 ## Single-Test Guidance
 
@@ -167,6 +191,6 @@ The repository does not yet contain `package.json`, so the commands below are in
 
 ## Change Safety
 
-- Because the repo is still at the planning stage, verify whether scaffold files exist before editing references from the plan.
-- Do not assume scripts already exist; inspect `package.json` first once it is added.
+- The repo is no longer planning-only; inspect the existing implementation and tests before changing architecture or project conventions.
+- Verify scripts directly in `package.json` before adding new workflow instructions.
 - If you create new conventions, keep them consistent with the documented stack and architecture above.

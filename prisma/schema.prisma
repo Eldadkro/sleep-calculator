@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SleepSession {
+  id                   String          @id @default(cuid())
+  source               String
+  sourceSessionId      String?
+  sleepStart           DateTime
+  sleepEnd             DateTime
+  timezone             String?
+  notes                String?
+  duplicateFingerprint String          @unique
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  segments             SleepSegment[]
+  analysisSummary      AnalysisSummary?
+  importRecords        ImportRecord[]
+}
+
+model SleepSegment {
+  id          String       @id @default(cuid())
+  sessionId   String
+  stage       SleepStage
+  start       DateTime
+  end         DateTime
+  sourceLabel String?
+  session     SleepSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model ImportRecord {
+  id             String       @id @default(cuid())
+  sessionId      String?
+  sourceType     String
+  uploadedFile   String?
+  status         ImportStatus
+  parserWarnings String?
+  rawMetadata    String?
+  createdAt      DateTime     @default(now())
+  session        SleepSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+}
+
+model AnalysisSummary {
+  id                      String       @id @default(cuid())
+  sessionId               String       @unique
+  totalSleepMinutes       Int
+  totalWindowMinutes      Int
+  awakeMinutes            Int
+  lightMinutes            Int
+  deepMinutes             Int
+  remMinutes              Int
+  awakePercentage         Float
+  lightPercentage         Float
+  deepPercentage          Float
+  remPercentage           Float
+  awakeningCount          Int
+  longestSleepBlockMinute Int
+  session                 SleepSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+enum SleepStage {
+  awake
+  light
+  deep
+  rem
+}
+
+enum ImportStatus {
+  accepted
+  rejected_duplicate
+  rejected_invalid
+}
