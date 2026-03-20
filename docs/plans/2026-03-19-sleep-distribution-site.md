@@ -37,7 +37,7 @@ it("shows the sleep dashboard heading", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/smoke/home.test.ts`
+Run: `bun test tests/smoke/home.test.ts`
 Expected: FAIL because the app and test config do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -46,7 +46,7 @@ Create a minimal Next.js app shell, test config, and homepage heading with a des
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/smoke/home.test.ts`
+Run: `bun test tests/smoke/home.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -93,7 +93,7 @@ it("builds the same fingerprint for equivalent normalized sessions", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/domain/duplicate-fingerprint.test.ts`
+Run: `bun test tests/domain/duplicate-fingerprint.test.ts`
 Expected: FAIL because the domain model files do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -102,7 +102,7 @@ Define the Prisma schema for `SleepSession`, `SleepSegment`, `ImportRecord`, and
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/domain/duplicate-fingerprint.test.ts`
+Run: `bun test tests/domain/duplicate-fingerprint.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -138,7 +138,7 @@ it("computes stage percentages and total sleep", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/domain/analyze-session.test.ts`
+Run: `bun test tests/domain/analyze-session.test.ts`
 Expected: FAIL because the analysis module does not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -147,7 +147,7 @@ Implement summary calculations for total sleep, stage percentages, awakening cou
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/domain/analyze-session.test.ts`
+Run: `bun test tests/domain/analyze-session.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -186,7 +186,7 @@ it("blocks the same manually entered night twice", async () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/server/manual-import.test.ts`
+Run: `bun test tests/server/manual-import.test.ts`
 Expected: FAIL because the import service and repository do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -195,7 +195,7 @@ Build the import page and manual-entry server path that validates input, compute
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/server/manual-import.test.ts`
+Run: `bun test tests/server/manual-import.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -230,7 +230,7 @@ it("parses generic json sleep segments", async () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/server/generic-parser.test.ts`
+Run: `bun test tests/server/generic-parser.test.ts`
 Expected: FAIL because the parser and fixtures do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -239,7 +239,7 @@ Support a documented generic JSON schema and a CSV schema for stage segments or 
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/server/generic-parser.test.ts`
+Run: `bun test tests/server/generic-parser.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -273,7 +273,7 @@ it("parses a garmin export into canonical stages", async () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/server/garmin-parser.test.ts`
+Run: `bun test tests/server/garmin-parser.test.ts`
 Expected: FAIL because the parser and fixture do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -282,7 +282,7 @@ Implement Garmin export parsing, stage-label mapping, timestamp validation, and 
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/server/garmin-parser.test.ts`
+Run: `bun test tests/server/garmin-parser.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -316,7 +316,7 @@ it("parses a samsung export into canonical stages", async () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/server/samsung-parser.test.ts`
+Run: `bun test tests/server/samsung-parser.test.ts`
 Expected: FAIL because the parser and fixture do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -325,7 +325,7 @@ Implement Samsung Health export parsing, stage-label mapping, timestamp validati
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/server/samsung-parser.test.ts`
+Run: `bun test tests/server/samsung-parser.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -360,7 +360,7 @@ it("shows each canonical sleep stage in the legend", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/components/stage-distribution-chart.test.tsx`
+Run: `bun test tests/components/stage-distribution-chart.test.tsx`
 Expected: FAIL because the chart components do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -369,7 +369,7 @@ Implement the dashboard summary cards, nightly chart components, and the single-
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/components/stage-distribution-chart.test.tsx`
+Run: `bun test tests/components/stage-distribution-chart.test.tsx`
 Expected: PASS
 
 **Step 5: Commit**
@@ -409,7 +409,7 @@ it("renders a trend title and date labels", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/components/trend-chart.test.tsx`
+Run: `bun test tests/components/trend-chart.test.tsx`
 Expected: FAIL because the trends view components do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -418,7 +418,7 @@ Add the multi-night trends page, import status messaging, and an end-to-end dupl
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/components/trend-chart.test.tsx && npx playwright test tests/e2e/import-duplicate.spec.ts`
+Run: `bun test tests/components/trend-chart.test.tsx && bunx playwright test tests/e2e/import-duplicate.spec.ts`
 Expected: PASS
 
 **Step 5: Commit**
@@ -442,14 +442,14 @@ import fs from "node:fs"
 
 it("documents how to start the app locally", () => {
   const readme = fs.readFileSync("README.md", "utf8")
-  expect(readme).toContain("npm install")
-  expect(readme).toContain("npm run dev")
+  expect(readme).toContain("bun install")
+  expect(readme).toContain("bun run dev")
 })
 ```
 
 **Step 2: Run test to verify it fails**
 
-Run: `npm test -- tests/smoke/readme.test.ts`
+Run: `bun test tests/smoke/readme.test.ts`
 Expected: FAIL because the documentation file and test do not exist yet.
 
 **Step 3: Write minimal implementation**
@@ -458,7 +458,7 @@ Document local setup, import format expectations, self-hosting notes, and add fi
 
 **Step 4: Run test to verify it passes**
 
-Run: `npm test -- tests/smoke/readme.test.ts && npm run build`
+Run: `bun test tests/smoke/readme.test.ts && bun run build`
 Expected: PASS
 
 **Step 5: Commit**
@@ -470,9 +470,9 @@ git commit -m "docs: add setup and deployment guide"
 
 ## Final Verification Checklist
 
-- Run: `npm test`
-- Run: `npx playwright test`
-- Run: `npm run build`
+- Run: `bun test`
+- Run: `bunx playwright test`
+- Run: `bun run build`
 - Manually verify manual entry duplicate blocking
 - Manually verify Garmin import duplicate blocking
 - Manually verify Samsung import duplicate blocking
